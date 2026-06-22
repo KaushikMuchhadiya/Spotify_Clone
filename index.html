@@ -1,0 +1,345 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify - Web Player: Music for everyone</title>
+    <link rel="stylesheet" href="./style.css">
+    <!-- FA 6.5.1 (stable) instead of 7.0.1 which was broken -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ══════════════ TOP NAVBAR ══════════════ -->
+    <div class="navbar">
+        <div class="nav-left">
+            <div class="spot-img">
+                <svg width="40" height="40" viewBox="0 0 168 168" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="84" cy="84" r="84" fill="#1DB954"/>
+                    <path d="M124.1 109.8c-1.6 0-2.6-.5-3.9-1.3-10.8-6.6-23.9-10-37.8-10-7.7 0-15.5 1-22.8 2.8-1.4.3-3.2.8-4.3.8-3 0-5-2.3-5-5 0-3.2 2-5 4.5-5.6 9-2.2 18.5-3.4 27.7-3.4 15.9 0 31.4 3.8 43.7 11.4 1.9 1.1 3 2.5 3 4.9.1 2.8-2.2 5.4-5.1 5.4zm9.5-22.5c-2 0-3.4-.8-4.7-1.5-12.3-7.2-30.3-12.2-50-12.2-9 0-17.3 1.3-23.6 2.9-1.9.5-2.9.8-4.5.8-3.6 0-6.5-2.9-6.5-6.5s2-6.6 5.4-7.5c8-2.2 17.8-3.8 29.5-3.8 21.7 0 42.1 5.6 57.6 14.9 2.6 1.5 4 3.4 4 6.4 0 3.7-3 6.5-6.7 6.5zm10.8-25.4c-1.8 0-3-.5-4.5-1.4C124.6 52.3 103 46 79 46c-10.2 0-21 1.5-30.5 4.1-1.3.3-2.7.8-4.4.8-4.4 0-7.8-3.4-7.8-7.8s2.5-7.6 6.3-8.7C53.3 31.3 65.8 29.5 79 29.5c26.7 0 51.1 7 70.6 19.4 2.8 1.7 4.4 3.8 4.4 7.3.1 4.4-3.4 8.2-7.7 8.2h-1.9z" fill="#fff"/>
+                </svg>
+            </div>
+            <div class="circle-icon">
+                <i class="fa-solid fa-house"></i>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="What do you want to play?">
+            <div class="divider-v"></div>
+            <i class="fa-regular fa-folder"></i>
+        </div>
+
+        <div class="nav-right">
+            <a href="#" class="hide">Premium</a>
+            <a href="#" class="hide">Support</a>
+            <a href="#" class="hide">Download</a>
+            <span class="divider">|</span>
+            <a href="#"><i class="fa-solid fa-arrow-down-to-bracket"></i> Install App</a>
+            <a href="#" class="signup-link">Sign Up</a>
+            <button class="login-btn">Log In</button>
+        </div>
+    </div>
+
+    <!-- ══════════════ MAIN LAYOUT ══════════════ -->
+    <div class="main">
+
+        <!-- ── SIDEBAR ── -->
+        <div class="sidebar">
+            <div class="sidebar-nav">
+                <div class="nav-top">
+                    <div class="spot">
+                        <svg width="28" height="28" viewBox="0 0 168 168" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="84" cy="84" r="84" fill="#1DB954"/>
+                            <path d="M124.1 109.8c-1.6 0-2.6-.5-3.9-1.3-10.8-6.6-23.9-10-37.8-10-7.7 0-15.5 1-22.8 2.8-1.4.3-3.2.8-4.3.8-3 0-5-2.3-5-5 0-3.2 2-5 4.5-5.6 9-2.2 18.5-3.4 27.7-3.4 15.9 0 31.4 3.8 43.7 11.4 1.9 1.1 3 2.5 3 4.9.1 2.8-2.2 5.4-5.1 5.4zm9.5-22.5c-2 0-3.4-.8-4.7-1.5-12.3-7.2-30.3-12.2-50-12.2-9 0-17.3 1.3-23.6 2.9-1.9.5-2.9.8-4.5.8-3.6 0-6.5-2.9-6.5-6.5s2-6.6 5.4-7.5c8-2.2 17.8-3.8 29.5-3.8 21.7 0 42.1 5.6 57.6 14.9 2.6 1.5 4 3.4 4 6.4 0 3.7-3 6.5-6.7 6.5zm10.8-25.4c-1.8 0-3-.5-4.5-1.4C124.6 52.3 103 46 79 46c-10.2 0-21 1.5-30.5 4.1-1.3.3-2.7.8-4.4.8-4.4 0-7.8-3.4-7.8-7.8s2.5-7.6 6.3-8.7C53.3 31.3 65.8 29.5 79 29.5c26.7 0 51.1 7 70.6 19.4 2.8 1.7 4.4 3.8 4.4 7.3.1 4.4-3.4 8.2-7.7 8.2h-1.9z" fill="#fff"/>
+                        </svg>
+                        <span class="app-name">Your Library</span>
+                    </div>
+                    <div class="nav-top-actions">
+                        <button class="icon-btn" title="Create playlist or folder"><i class="fa-solid fa-plus"></i></button>
+                        <button class="icon-btn" title="Expand library"><i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Filter pills -->
+                <div class="filter-pills">
+                    <button class="pill active">Playlists</button>
+                    <button class="pill">Podcasts</button>
+                    <button class="pill">Albums</button>
+                </div>
+
+                <!-- Library search row -->
+                <div class="lib-search-row">
+                    <button class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+                    <span class="recents-label">Recents <i class="fa-solid fa-list"></i></span>
+                </div>
+            </div>
+
+            <!-- Playlist items -->
+            <div class="playlist-list">
+                <ul>
+                    <li class="playlist-item">
+                        <div class="pl-thumb pl-thumb--green"><i class="fa-solid fa-heart"></i></div>
+                        <div class="pl-meta">
+                            <span class="pl-name">Liked Songs</span>
+                            <span class="pl-sub">Playlist · 128 songs</span>
+                        </div>
+                    </li>
+                    <li class="playlist-item">
+                        <div class="pl-thumb pl-thumb--img"><img src="./assect/card1img.jpeg" alt="Top 50"></div>
+                        <div class="pl-meta">
+                            <span class="pl-name">Top 50 – Global</span>
+                            <span class="pl-sub">Playlist · Spotify</span>
+                        </div>
+                    </li>
+                    <li class="playlist-item">
+                        <div class="pl-thumb pl-thumb--img"><img src="./assect/card2img.jpeg" alt="The Daily"></div>
+                        <div class="pl-meta">
+                            <span class="pl-name">The Daily</span>
+                            <span class="pl-sub">Podcast · The NY Times</span>
+                        </div>
+                    </li>
+                    <li class="playlist-item">
+                        <div class="pl-thumb pl-thumb--img"><img src="./assect/card3img.jpeg" alt="Workout Mix"></div>
+                        <div class="pl-meta">
+                            <span class="pl-name">Workout Mix</span>
+                            <span class="pl-sub">Playlist · 45 songs</span>
+                        </div>
+                    </li>
+                    <li class="playlist-item">
+                        <div class="pl-thumb pl-thumb--img"><img src="./assect/card4img.jpeg" alt="Chill Hits"></div>
+                        <div class="pl-meta">
+                            <span class="pl-name">Chill Hits</span>
+                            <span class="pl-sub">Playlist · 60 songs</span>
+                        </div>
+                    </li>
+                    <li class="playlist-item">
+                        <div class="pl-thumb pl-thumb--img"><img src="./assect/card5img.jpeg" alt="Discover Weekly"></div>
+                        <div class="pl-meta">
+                            <span class="pl-name">Discover Weekly</span>
+                            <span class="pl-sub">Playlist · Spotify</span>
+                        </div>
+                    </li>
+                    <li class="playlist-item">
+                        <div class="pl-thumb pl-thumb--img"><img src="./assect/card6img.jpeg" alt="My Favourites"></div>
+                        <div class="pl-meta">
+                            <span class="pl-name">My Favourites</span>
+                            <span class="pl-sub">Playlist · 88 songs</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- CTA boxes -->
+            <div class="lib-box">
+                <div class="box">
+                    <p class="box-p1">Create your first playlist</p>
+                    <p class="box-p2">It's easy, we'll help you</p>
+                    <button class="badge-b">Create Playlist</button>
+                </div>
+                <div class="box">
+                    <p class="box-p1">Find some podcasts to follow</p>
+                    <p class="box-p2">We'll keep you updated on new episodes</p>
+                    <button class="badge-b">Browse Podcasts</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── MAIN CONTENT ── -->
+        <div class="main-content">
+
+            <!-- Greeting -->
+            <div class="section-header">
+                <h2>Good evening</h2>
+                <a href="#" class="show-all">Show all</a>
+            </div>
+
+            <!-- Quick-play pill grid -->
+            <div class="quick-grid">
+                <div class="quick-card">
+                    <img src="./assect/card1img.jpeg" alt="Top 50 Global">
+                    <span>Top 50 – Global</span>
+                    <button class="q-play-btn"><i class="fa-solid fa-play"></i></button>
+                </div>
+                <div class="quick-card">
+                    <img src="./assect/card2img.jpeg" alt="The Daily">
+                    <span>The Daily</span>
+                    <button class="q-play-btn"><i class="fa-solid fa-play"></i></button>
+                </div>
+                <div class="quick-card">
+                    <img src="./assect/card3img.jpeg" alt="Workout Mix">
+                    <span>Workout Mix</span>
+                    <button class="q-play-btn"><i class="fa-solid fa-play"></i></button>
+                </div>
+                <div class="quick-card">
+                    <img src="./assect/card4img.jpeg" alt="Chill Hits">
+                    <span>Chill Hits</span>
+                    <button class="q-play-btn"><i class="fa-solid fa-play"></i></button>
+                </div>
+                <div class="quick-card">
+                    <img src="./assect/card5img.jpeg" alt="Discover Weekly">
+                    <span>Discover Weekly</span>
+                    <button class="q-play-btn"><i class="fa-solid fa-play"></i></button>
+                </div>
+                <div class="quick-card">
+                    <img src="./assect/card6img.jpeg" alt="My Favourites">
+                    <span>My Favourites</span>
+                    <button class="q-play-btn"><i class="fa-solid fa-play"></i></button>
+                </div>
+            </div>
+
+            <!-- Recently Played section -->
+            <div class="section-header" style="margin-top:2.5rem">
+                <h2>Recently Played</h2>
+                <a href="#" class="show-all">Show all</a>
+            </div>
+
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="./assect/card1img.jpeg" alt="Top 50 Global" class="card-img">
+                        <button class="play-btn"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <p class="card-title">Top 50 – Global</p>
+                    <p class="card-info">Your daily updates of the most played tracks right now.</p>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="./assect/card2img.jpeg" alt="The Daily" class="card-img">
+                        <button class="play-btn"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <p class="card-title">The Daily</p>
+                    <p class="card-info">This is what the news should sound like.</p>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="./assect/card3img.jpeg" alt="Workout Mix" class="card-img">
+                        <button class="play-btn"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <p class="card-title">Workout Mix</p>
+                    <p class="card-info">High energy tracks to power your training.</p>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="./assect/card4img.jpeg" alt="Chill Hits" class="card-img">
+                        <button class="play-btn"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <p class="card-title">Chill Hits</p>
+                    <p class="card-info">Keep calm and listen on.</p>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="./assect/card5img.jpeg" alt="Discover Weekly" class="card-img">
+                        <button class="play-btn"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <p class="card-title">Discover Weekly</p>
+                    <p class="card-info">Your weekly mixtape of fresh music. Enjoy.</p>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrap">
+                        <img src="./assect/card6img.jpeg" alt="My Favourites" class="card-img">
+                        <button class="play-btn"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                    <p class="card-title">My Favourites</p>
+                    <p class="card-info">The songs you keep coming back to.</p>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <div class="column">
+                    <h3>Company</h3>
+                    <a href="#">About</a>
+                    <a href="#">Jobs</a>
+                    <a href="#">For the Record</a>
+                </div>
+                <div class="column">
+                    <h3>Communities</h3>
+                    <a href="#">For Artists</a>
+                    <a href="#">Developers</a>
+                    <a href="#">Advertising</a>
+                    <a href="#">Investors</a>
+                    <a href="#">Vendors</a>
+                </div>
+                <div class="column">
+                    <h3>Useful Links</h3>
+                    <a href="#">Support</a>
+                    <a href="#">Free Mobile App</a>
+                    <a href="#">Popular by Country</a>
+                    <a href="#">Import Your Music</a>
+                </div>
+                <div class="column">
+                    <h3>Spotify Plans</h3>
+                    <a href="#">Premium Lite</a>
+                    <a href="#">Premium Standard</a>
+                    <a href="#">Premium Student</a>
+                    <a href="#">Spotify Free</a>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#">Legal</a>
+                    <a href="#">Safety &amp; Privacy Center</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Cookies</a>
+                    <a href="#">About Ads</a>
+                    <a href="#">Accessibility</a>
+                </div>
+                <div class="footer-copy">© 2025 Spotify AB</div>
+            </div>
+        </div><!-- /main-content -->
+    </div><!-- /main -->
+
+    <!-- ══════════════ MUSIC PLAYER ══════════════ -->
+    <div class="music-player">
+        <!-- Left: now playing info -->
+        <div class="player-left">
+            <div class="now-playing-thumb">
+                <img src="./assect/card1img.jpeg" alt="Now playing">
+            </div>
+            <div class="now-playing-meta">
+                <span class="now-playing-title">Top 50 – Global</span>
+                <span class="now-playing-artist">Spotify</span>
+            </div>
+            <button class="player-icon-btn"><i class="fa-regular fa-heart"></i></button>
+            <button class="player-icon-btn"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+        </div>
+
+        <!-- Center: transport + progress -->
+        <div class="player-center">
+            <div class="player-controls">
+                <button class="player-icon-btn" title="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+                <button class="player-icon-btn" title="Previous"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="play-pause-btn" title="Play / Pause"><i class="fa-solid fa-play"></i></button>
+                <button class="player-icon-btn" title="Next"><i class="fa-solid fa-forward-step"></i></button>
+                <button class="player-icon-btn" title="Repeat"><i class="fa-solid fa-repeat"></i></button>
+            </div>
+            <div class="progress-row">
+                <span class="time">0:00</span>
+                <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+                <span class="time">3:45</span>
+            </div>
+        </div>
+
+        <!-- Right: volume + extra -->
+        <div class="player-right">
+            <button class="player-icon-btn"><i class="fa-solid fa-microphone"></i></button>
+            <button class="player-icon-btn"><i class="fa-solid fa-list"></i></button>
+            <button class="player-icon-btn"><i class="fa-solid fa-computer"></i></button>
+            <i class="fa-solid fa-volume-high" style="color:#b3b3b3;font-size:14px"></i>
+            <div class="volume-bar"><div class="volume-fill" style="width:65%"></div></div>
+            <button class="player-icon-btn"><i class="fa-solid fa-maximize"></i></button>
+        </div>
+    </div>
+
+</body>
+</html>
